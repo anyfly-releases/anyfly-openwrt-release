@@ -4,11 +4,15 @@
 
 这里是 AnyFly 的 OpenWrt LuCI 插件官方发布仓库。
 
+[安装与升级](docs/INSTALL.zh-CN.md) · [使用说明与故障排查](docs/USAGE.zh-CN.md)
+
+**v0.1.0 仅提供插件，需预装 AnyFly Core for OpenWrt。** 下载前请确认路由器架构为 `aarch64_generic`，且已安装专用内核 `/usr/bin/anyfly-core-openwrt`。
+
 [查看正式版本](https://github.com/anyfly-releases/anyfly-openwrt-release/releases)
 
 ## 选择安装包
 
-请先阅读对应版本的发布说明，确认支持你的 OpenWrt 版本和设备架构。若发布页为空，表示暂时没有可供下载的正式版本。
+请先阅读对应版本的发布说明，确认支持你的 OpenWrt 版本和设备架构。
 
 | 路由器使用的包管理器 | 安装包格式 |
 | --- | --- |

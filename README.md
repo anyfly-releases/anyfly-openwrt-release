@@ -4,12 +4,16 @@
 
 Official distribution of the AnyFly LuCI app for OpenWrt.
 
+[Installation and upgrades](docs/INSTALL.md) · [User guide and troubleshooting](docs/USAGE.md)
+
+**v0.1.0 requires an existing AnyFly Core for OpenWrt.** Both packages contain only the plugin. Check for `/usr/bin/anyfly-core-openwrt` and an `aarch64_generic` router before downloading.
+
 [Browse releases](https://github.com/anyfly-releases/anyfly-openwrt-release/releases)
 
 ## Choose a package
 
 Use the release notes to check which OpenWrt versions and device architectures
-are supported. If the releases page is empty, there is no public build yet.
+are supported.
 
 | Router package manager | Package |
 | --- | --- |
