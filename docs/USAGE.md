@@ -46,6 +46,7 @@ A captured device follows the routing policy. Unmanaged devices always go direct
 | Symptom | What to check |
 | --- | --- |
 | AnyFly is missing under Services | Run `ubus list anyfly`, check the installation and rpcd, sign back in to LuCI and refresh. |
+| Tests time out on a new account | Some nodes may take a few minutes to become available after activation. Confirm that the plan is active and nodes are listed. Try **Test all** again after about five minutes. You can select any responsive node in the meantime. If all nodes still time out, run **Router → Diagnostics**. |
 | Cannot connect | Check the engine, subscription and selected devices. Open **Router → Diagnostics** to check bridges, ports, DNS and traffic capture. |
 | Empty connections list | Confirm the router is connected and the device is in scope. Clear filters and resume refresh. Start a sustained IPv4 connection. Short requests may have finished already. |
 | Empty logs | Temporarily select `info` under **Settings → Core → Log level**, save, then visit a website. Resume refresh and clear filters. Restore the previous level afterwards. |
