@@ -6,7 +6,7 @@
 
 [安装与升级](docs/INSTALL.zh-CN.md) · [使用说明与故障排查](docs/USAGE.zh-CN.md)
 
-**v0.1.0 仅提供插件，需预装 AnyFly Core for OpenWrt。** 下载前请确认路由器架构为 `aarch64_generic`，且已安装专用内核 `/usr/bin/anyfly-core-openwrt`。
+**v0.1.1 仅提供插件，需预装 AnyFly Core for OpenWrt。** 下载前请确认路由器架构为 `aarch64_generic`，且已安装专用内核 `/usr/bin/anyfly-core-openwrt`。
 
 [查看正式版本](https://github.com/anyfly-releases/anyfly-openwrt-release/releases)
 

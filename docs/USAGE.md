@@ -6,9 +6,10 @@
 
 1. Open LuCI on a trusted LAN, preferably over HTTPS. Open **Services → AnyFly** and enter your AnyFly email and password. The router administrator password is for LuCI only.
 2. Check your **Plan**, remaining traffic and node count. Select **Sync now** after renewing or restoring a subscription.
-3. Open **Devices**, choose **Allowlist**, select one connected phone or computer and choose **Save and apply**. Make sure it uses this router as its default gateway.
-4. In **Nodes**, choose **Auto select** or pick one node. Return to **Dashboard**, choose **Smart** and select **Connect**.
-5. Open a new website or start a sustained download on the selected device. In **Connections**, check the source address, destination, matched rule and actual outbound path. To check a proxy route, briefly switch to **Global**, start a new connection, then switch back.
+3. In **Router → Capture scope → Managed networks**, select the bridge used by your device. Choose **Save and apply**. New installations select `br-lan` by default. If it is unavailable, deselect it and choose your LAN bridge.
+4. Open **Devices**, choose **Allowlist**, select one connected phone or computer and choose **Save and apply**. Make sure it uses this router as its default gateway.
+5. In **Nodes**, choose **Auto select** or pick one node. Return to **Dashboard**, choose **Smart** and select **Connect**.
+6. Open a new website or start a sustained download on the selected device. In **Connections**, check the source address, destination, matched rule and actual outbound path. To check a proxy route, briefly switch to **Global**, start a new connection, then switch back.
 
 ## Choose which devices to manage
 
@@ -16,8 +17,10 @@
 | --- | --- |
 | Devices → Allowlist | Capture only listed LAN devices. No devices are selected on first installation. |
 | Devices → Blocklist | Capture all devices on the chosen networks except those listed. Review the scope before switching. |
-| Router | Choose the LAN or an available guest network. Configure UDP, DNS, TCP from the router and bypass networks. |
+| Router | Choose one or more LAN bridges or bridge VLANs. Configure UDP, DNS, TCP from the router and bypass networks. |
 | Account → Account clients | Manage clients signed in to the account. Removing a client signs it out and leaves LAN Wi-Fi connected. |
+
+To manage only IoT devices, select just `br-iot`. Other networks keep their normal forwarding. The same device list applies to every selected network. Logical networks on one bridge share a switch. The plugin lists active OpenWrt bridges and bridge VLANs such as `br-lan.45` without creating or modifying them.
 
 A captured device follows the routing policy. Unmanaged devices always go direct. The default policy captures IPv4 and lets IPv6 go direct. Blocking public IPv6 requires MAC addresses for all listed devices.
 
@@ -47,6 +50,7 @@ A captured device follows the routing policy. Unmanaged devices always go direct
 | --- | --- |
 | AnyFly is missing under Services | Run `ubus list anyfly`, check the installation and rpcd, sign back in to LuCI and refresh. |
 | Tests time out on a new account | Some nodes may take a few minutes to become available after activation. Confirm that the plan is active and nodes are listed. Try **Test all** again after about five minutes. You can select any responsive node in the meantime. If all nodes still time out, run **Router → Diagnostics**. |
+| Network interface unavailable | Restore the saved bridge or deselect it, choose an available network and save before reconnecting. |
 | Cannot connect | Check the engine, subscription and selected devices. Open **Router → Diagnostics** to check bridges, ports, DNS and traffic capture. |
 | Empty connections list | Confirm the router is connected and the device is in scope. Clear filters and resume refresh. Start a sustained IPv4 connection. Short requests may have finished already. |
 | Empty logs | Temporarily select `info` under **Settings → Core → Log level**, save, then visit a website. Resume refresh and clear filters. Restore the previous level afterwards. |

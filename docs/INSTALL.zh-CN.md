@@ -2,7 +2,7 @@
 
 [English](INSTALL.md) · [返回首页](../README.zh-CN.md) · [使用说明](USAGE.zh-CN.md)
 
-以下步骤适用于 **v0.1.0**，在路由器上以管理员身份执行。请先备份路由器配置，保留可独立访问的局域网管理入口。升级时先在仪表盘断开连接。
+以下步骤适用于 **v0.1.1**，在路由器上以管理员身份执行。请先备份路由器配置，保留可独立访问的局域网管理入口。升级时先在仪表盘断开连接。
 
 ## 1. 确认兼容性
 
@@ -11,32 +11,32 @@
 ```sh
 ubus call system board
 if command -v apk >/dev/null; then cat /etc/apk/arch; else opkg print-architecture; fi
-ip link show br-lan
+ip -br link
 ls -l /usr/bin/anyfly-core-openwrt
 df -h /overlay /tmp
 ```
 
-确认软件包架构包含 `aarch64_generic`，主网络桥为 `br-lan`，内核文件属于 root 且可执行（权限 0755），存储空间充足。只看处理器是 ARM64 还不足以确定包是否兼容。
+确认软件包架构包含 `aarch64_generic`，有已启用的局域网网桥或网桥上的 VLAN，内核文件属于 root 且可执行（权限 0755），存储空间充足。只看处理器是 ARM64 还不足以确定包是否兼容。
 
 | 固件及包管理器 | 选择一个安装包 | 验证范围 |
 | --- | --- | --- |
-| OpenWrt 25.12.7 · apk | `luci-app-anyfly-0.1.0-r4.apk` | ARM64 虚拟机 |
-| OpenWrt 24.10.8 · opkg | `luci-app-anyfly_0.1.0-r4_aarch64_generic.ipk` | SDK 构建与包内容检查 |
+| OpenWrt 25.12.7 · apk | `luci-app-anyfly-0.1.1-r1.apk` | ARM64 虚拟机 |
+| OpenWrt 24.10.8 · opkg | `luci-app-anyfly_0.1.1-r1_aarch64_generic.ipk` | SDK 构建与包内容检查 |
 
 本版未在实体路由器上验证。若架构、固件或内核模块不匹配，请停止安装，勿强制忽略依赖。
 
 ## 2. 下载并校验
 
-从[官方 v0.1.0 发布页](https://github.com/anyfly-releases/anyfly-openwrt-release/releases/tag/v0.1.0)下载对应安装包和同版本的 `SHA256SUMS`。将两者上传到路由器的 `/tmp`。无需下载源码压缩包。这里的 APK 用于 OpenWrt 路由器。
+从[官方 v0.1.1 发布页](https://github.com/anyfly-releases/anyfly-openwrt-release/releases/tag/v0.1.1)下载对应安装包和同版本的 `SHA256SUMS`。将两者上传到路由器的 `/tmp`。无需下载源码压缩包。这里的 APK 用于 OpenWrt 路由器。
 
 在路由器上运行以下命令。每次只校验本机对应的文件。
 
 ```sh
 cd /tmp
 if command -v apk >/dev/null; then
-  pkg=luci-app-anyfly-0.1.0-r4.apk
+  pkg=luci-app-anyfly-0.1.1-r1.apk
 else
-  pkg=luci-app-anyfly_0.1.0-r4_aarch64_generic.ipk
+  pkg=luci-app-anyfly_0.1.1-r1_aarch64_generic.ipk
 fi
 awk -v p="$pkg" '$2 == p {print}' SHA256SUMS | sha256sum -c -
 ```
@@ -52,7 +52,7 @@ awk -v p="$pkg" '$2 == p {print}' SHA256SUMS | sha256sum -c -
 ```sh
 apk update &&
 apk add luci-base ip-full kmod-nft-tproxy ca-bundle &&
-apk --repositories-file /dev/null --no-network add --allow-untrusted /tmp/luci-app-anyfly-0.1.0-r4.apk
+apk --repositories-file /dev/null --no-network add --allow-untrusted /tmp/luci-app-anyfly-0.1.1-r1.apk
 ```
 
 此独立包不在固件信任的软件源中。上面最后一条命令只对已核验的本地包放宽签名检查，并关闭该次操作的网络访问。不要全局关闭签名验证。
@@ -62,7 +62,7 @@ apk --repositories-file /dev/null --no-network add --allow-untrusted /tmp/luci-a
 ```sh
 opkg update &&
 opkg install luci-base ip-full kmod-nft-tproxy ca-bundle &&
-opkg install /tmp/luci-app-anyfly_0.1.0-r4_aarch64_generic.ipk
+opkg install /tmp/luci-app-anyfly_0.1.1-r1_aarch64_generic.ipk
 ```
 
 ## 4. 启动并检查

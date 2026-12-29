@@ -2,7 +2,7 @@
 
 [简体中文](INSTALL.zh-CN.md) · [Home](../README.md) · [User guide](USAGE.md)
 
-These instructions cover **v0.1.0**. Run the commands as root on the router. Back up the configuration and keep a separate LAN management connection available. Disconnect on the Dashboard before upgrading.
+These instructions cover **v0.1.1**. Run the commands as root on the router. Back up the configuration and keep a separate LAN management connection available. Disconnect on the Dashboard before upgrading.
 
 ## 1. Check compatibility
 
@@ -11,32 +11,32 @@ These instructions cover **v0.1.0**. Run the commands as root on the router. Bac
 ```sh
 ubus call system board
 if command -v apk >/dev/null; then cat /etc/apk/arch; else opkg print-architecture; fi
-ip link show br-lan
+ip -br link
 ls -l /usr/bin/anyfly-core-openwrt
 df -h /overlay /tmp
 ```
 
-Check for the `aarch64_generic` package architecture, a `br-lan` bridge, a root-owned executable with mode 0755 and enough free space. An ARM64 CPU alone does not establish package compatibility.
+Check for the `aarch64_generic` package architecture, an active LAN bridge or bridge VLAN, a root-owned executable with mode 0755 and enough free space. An ARM64 CPU alone does not establish package compatibility.
 
 | Firmware and package manager | Choose one package | Tested on |
 | --- | --- | --- |
-| OpenWrt 25.12.7 · apk | `luci-app-anyfly-0.1.0-r4.apk` | ARM64 virtual machine |
-| OpenWrt 24.10.8 · opkg | `luci-app-anyfly_0.1.0-r4_aarch64_generic.ipk` | SDK build and package inspection |
+| OpenWrt 25.12.7 · apk | `luci-app-anyfly-0.1.1-r1.apk` | ARM64 virtual machine |
+| OpenWrt 24.10.8 · opkg | `luci-app-anyfly_0.1.1-r1_aarch64_generic.ipk` | SDK build and package inspection |
 
 No physical router was tested. Stop if your architecture, firmware or kernel modules differ. Do not force incompatible dependencies.
 
 ## 2. Download and verify
 
-Get the matching package and `SHA256SUMS` from the [official v0.1.0 release](https://github.com/anyfly-releases/anyfly-openwrt-release/releases/tag/v0.1.0). Upload both to `/tmp` on the router. Skip the source archives. This APK is for OpenWrt routers.
+Get the matching package and `SHA256SUMS` from the [official v0.1.1 release](https://github.com/anyfly-releases/anyfly-openwrt-release/releases/tag/v0.1.1). Upload both to `/tmp` on the router. Skip the source archives. This APK is for OpenWrt routers.
 
 On the router, verify the single file selected for your system.
 
 ```sh
 cd /tmp
 if command -v apk >/dev/null; then
-  pkg=luci-app-anyfly-0.1.0-r4.apk
+  pkg=luci-app-anyfly-0.1.1-r1.apk
 else
-  pkg=luci-app-anyfly_0.1.0-r4_aarch64_generic.ipk
+  pkg=luci-app-anyfly_0.1.1-r1_aarch64_generic.ipk
 fi
 awk -v p="$pkg" '$2 == p {print}' SHA256SUMS | sha256sum -c -
 ```
@@ -52,7 +52,7 @@ Use **one** of the following blocks. Install dependencies from the feeds for you
 ```sh
 apk update &&
 apk add luci-base ip-full kmod-nft-tproxy ca-bundle &&
-apk --repositories-file /dev/null --no-network add --allow-untrusted /tmp/luci-app-anyfly-0.1.0-r4.apk
+apk --repositories-file /dev/null --no-network add --allow-untrusted /tmp/luci-app-anyfly-0.1.1-r1.apk
 ```
 
 This standalone package comes from outside the firmware's trusted feeds. The last command relaxes signature checks only for the verified local package and blocks network access for that operation. Keep global signature verification enabled.
@@ -62,7 +62,7 @@ This standalone package comes from outside the firmware's trusted feeds. The las
 ```sh
 opkg update &&
 opkg install luci-base ip-full kmod-nft-tproxy ca-bundle &&
-opkg install /tmp/luci-app-anyfly_0.1.0-r4_aarch64_generic.ipk
+opkg install /tmp/luci-app-anyfly_0.1.1-r1_aarch64_generic.ipk
 ```
 
 ## 4. Start and check the service
