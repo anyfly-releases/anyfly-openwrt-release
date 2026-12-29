@@ -20,8 +20,8 @@ Check for the `aarch64_generic` package architecture, a `br-lan` bridge, a root-
 
 | Firmware and package manager | Choose one package | Tested on |
 | --- | --- | --- |
-| OpenWrt 25.12.7 · apk | `luci-app-anyfly-0.1.0-r3.apk` | ARM64 virtual machine |
-| OpenWrt 24.10.8 · opkg | `luci-app-anyfly_0.1.0-r3_aarch64_generic.ipk` | SDK build and package inspection |
+| OpenWrt 25.12.7 · apk | `luci-app-anyfly-0.1.0-r4.apk` | ARM64 virtual machine |
+| OpenWrt 24.10.8 · opkg | `luci-app-anyfly_0.1.0-r4_aarch64_generic.ipk` | SDK build and package inspection |
 
 No physical router was tested. Stop if your architecture, firmware or kernel modules differ. Do not force incompatible dependencies.
 
@@ -34,9 +34,9 @@ On the router, verify the single file selected for your system.
 ```sh
 cd /tmp
 if command -v apk >/dev/null; then
-  pkg=luci-app-anyfly-0.1.0-r3.apk
+  pkg=luci-app-anyfly-0.1.0-r4.apk
 else
-  pkg=luci-app-anyfly_0.1.0-r3_aarch64_generic.ipk
+  pkg=luci-app-anyfly_0.1.0-r4_aarch64_generic.ipk
 fi
 awk -v p="$pkg" '$2 == p {print}' SHA256SUMS | sha256sum -c -
 ```
@@ -52,7 +52,7 @@ Use **one** of the following blocks. Install dependencies from the feeds for you
 ```sh
 apk update &&
 apk add luci-base ip-full kmod-nft-tproxy ca-bundle &&
-apk --repositories-file /dev/null --no-network add --allow-untrusted /tmp/luci-app-anyfly-0.1.0-r3.apk
+apk --repositories-file /dev/null --no-network add --allow-untrusted /tmp/luci-app-anyfly-0.1.0-r4.apk
 ```
 
 This standalone package comes from outside the firmware's trusted feeds. The last command relaxes signature checks only for the verified local package and blocks network access for that operation. Keep global signature verification enabled.
@@ -62,7 +62,7 @@ This standalone package comes from outside the firmware's trusted feeds. The las
 ```sh
 opkg update &&
 opkg install luci-base ip-full kmod-nft-tproxy ca-bundle &&
-opkg install /tmp/luci-app-anyfly_0.1.0-r3_aarch64_generic.ipk
+opkg install /tmp/luci-app-anyfly_0.1.0-r4_aarch64_generic.ipk
 ```
 
 ## 4. Start and check the service
